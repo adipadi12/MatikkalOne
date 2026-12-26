@@ -8,7 +8,6 @@ interface AuthContextType {
   isAuthenticated: boolean;
   login: (username: string, password: string) => Promise<boolean>;
   logout: () => void;
-  switchRole: (userId: string) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -39,11 +38,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }, []);
 
   const login = async (username: string, password: string): Promise<boolean> => {
-    // Simple demo login - in production, this would call an API
-    // For demo: username = email, password = any string
-    const foundUser = users.find(u => u.email === username || u.name.toLowerCase().replace(' ', '.') === username);
+    // TODO: Replace with actual API call in production
+    // Example: const res = await fetch('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+    const foundUser = users.find(u => u.email === username);
 
-    if (foundUser) {
+    if (foundUser && password) {
       setUser(foundUser);
       setIsAuthenticated(true);
       storage.setAuthUser(foundUser);
@@ -59,16 +58,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     storage.clearAuth();
   };
 
-  const switchRole = (userId: string) => {
-    const foundUser = users.find(u => u.id === userId);
-    if (foundUser) {
-      setUser(foundUser);
-      storage.setAuthUser(foundUser);
-    }
-  };
-
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, login, logout, switchRole }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

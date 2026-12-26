@@ -19,7 +19,7 @@ import ExpenseManagementPage from './pages/ExpenseManagementPage';
 import Navbar from './components/layout/Navbar';
 import Sidebar from './components/layout/Sidebar';
 import MobileNav from './components/layout/MobileNav';
-import RoleSwitcherBar from './components/layout/RoleSwitcherBar';
+
 
 const AppContent: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
@@ -87,9 +87,6 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* Role Switcher Bar (Demo Mode) */}
-      <RoleSwitcherBar />
-
       {/* Navbar */}
       <Navbar onMenuToggle={handleMenuToggle} isMobileMenuOpen={isMobileMenuOpen} />
 

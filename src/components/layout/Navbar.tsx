@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Bell, ChevronDown, Menu, X, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { users } from '../../data/mockData';
 
 interface NavbarProps {
   onMenuToggle: () => void;
@@ -9,11 +8,10 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ onMenuToggle, isMobileMenuOpen }) => {
-  const { user, logout, switchRole } = useAuth();
-  const [showRoleSwitcher, setShowRoleSwitcher] = useState(false);
+  const { user, logout } = useAuth();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
 
-  const roleLabels = {
+  const roleLabels: Record<string, string> = {
     admin: 'Admin / Owner',
     mr: 'Medical Representative',
     asm: 'Area Sales Manager',
@@ -44,60 +42,13 @@ const Navbar: React.FC<NavbarProps> = ({ onMenuToggle, isMobileMenuOpen }) => {
             </div>
           </div>
 
-          {/* Right: Notifications, Role Switcher, Profile */}
+          {/* Right: Notifications & Profile */}
           <div className="flex items-center gap-2">
             {/* Notifications */}
             <button className="relative p-2 hover:bg-slate-100 rounded-lg transition-colors">
               <Bell className="w-5 h-5 text-slate-600" />
               <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
             </button>
-
-            {/* Demo Role Switcher */}
-            <div className="relative">
-              <button
-                onClick={() => setShowRoleSwitcher(!showRoleSwitcher)}
-                className="hidden md:flex items-center gap-2 px-3 py-2 bg-matikkal-gold/10 text-matikkal-gold border border-matikkal-gold/30 rounded-lg hover:bg-matikkal-gold/20 transition-colors text-sm font-medium"
-              >
-                <span>🎭 Switch Role</span>
-                <ChevronDown className="w-4 h-4" />
-              </button>
-
-              {showRoleSwitcher && (
-                <>
-                  <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setShowRoleSwitcher(false)}
-                  />
-                  <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-slate-200 z-50">
-                    <div className="p-3 border-b border-slate-200">
-                      <p className="text-xs font-semibold text-slate-500 uppercase">Demo Mode - Quick Switch</p>
-                    </div>
-                    <div className="py-1">
-                      {users.map((u) => (
-                        <button
-                          key={u.id}
-                          onClick={() => {
-                            switchRole(u.id);
-                            setShowRoleSwitcher(false);
-                          }}
-                          className={`w-full px-4 py-2.5 text-left hover:bg-slate-50 transition-colors ${
-                            user?.id === u.id ? 'bg-matikkal-primary/5' : ''
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className={`w-2 h-2 rounded-full ${user?.id === u.id ? 'bg-green-500' : 'bg-slate-300'}`} />
-                            <div>
-                              <p className="font-medium text-sm text-slate-900">{u.name}</p>
-                              <p className="text-xs text-slate-500">{roleLabels[u.role]}</p>
-                            </div>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
 
             {/* Profile Menu */}
             <div className="relative">
